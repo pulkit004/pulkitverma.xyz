@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 2: A chatbot doesn't read words. It reads tokens. - AI from zero</title>
+    <meta name="description" content="Part 1 said a chatbot guesses the next word, then added that real models guess small pieces of words. Those pieces are called tokens." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-2/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-2/" />
+    <meta property="og:title" content="Part 2: A chatbot doesn't read words. It reads tokens. - AI from zero" />
+    <meta property="og:description" content="Part 1 said a chatbot guesses the next word, then added that real models guess small pieces of words. Those pieces are called tokens." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-2.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 01 / part 2</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 01 / How models work / Part 2 of 30</p>
+        <h1>A chatbot doesn't read words. It reads tokens.</h1>
+        <p class="note-lead">Part 1 said a chatbot guesses the next word, then added that real models guess small pieces of words. Those pieces are called tokens.</p>
+        <div class="tag-row">
+          <span>Tokens</span>
+          <span>Posted Nov 27, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="../images/part-2.png" width="1200" height="1200" alt="Hand-drawn sketch: the word 'encoding' splits into two tokens, 'encod' and 'ing', tiktoken's own example. Below, the pencil exercise: low, low+er, low+est, new+est, wid+est, with 'low' starting three words and 'est' ending three. Footnote: your bill counts tokens, not words." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>A token is a chunk of text the model treats as one unit. A tokenizer is built so that common pieces stay whole and rarer words get split. OpenAI's tiktoken docs give an example: &quot;encoding&quot; often becomes &quot;encod&quot; and &quot;ing&quot;, because &quot;ing&quot; shows up in so many words.</p>
+          <p>It shows up on your bill too. Anthropic's docs say billing follows token counts, and that its newer Claude models produce roughly 30 percent more tokens for the same text than earlier ones. Different models cut the same text differently.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Try it with a pencil again. Take low, lower, lowest, newest, widest. &quot;low&quot; starts three of them and &quot;est&quot; ends three. A tokenizer would likely keep those chunks as pieces of their own.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="../part-1/">&larr; Part 1: Next-word guessing</a>
+          <a class="button button-dark" href="../part-3/">Part 3: Why answers vary &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 01 / Parts 1 to 8</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card feature">
+            <div class="card-topline">
+              <span>Module 01</span>
+              <span>/ Parts 1 to 8</span>
+            </div>
+            <h3>How models work</h3>
+            <p>Explain tokens, sampling, prompts, context, hallucination, embeddings and retrieval.</p>
+            <div class="lesson-list">
+              <a class="capability-row" href="../part-1/"><span>01</span><div><strong>Where does a chatbot's answer actually come from?</strong></div></a>
+              <div class="capability-row"><span>02</span><div><strong>A chatbot doesn't read words. It reads tokens.</strong><p>You are here</p></div></div>
+              <a class="capability-row" href="../part-3/"><span>03</span><div><strong>Why does the same question get a different answer each time?</strong></div></a>
+              <a class="capability-row" href="../part-4/"><span>04</span><div><strong>Should you explain what you want, or show it?</strong></div></a>
+              <a class="capability-row" href="../part-5/"><span>05</span><div><strong>Why can a chatbot lose track of something you said early on?</strong></div></a>
+              <a class="capability-row" href="../part-6/"><span>06</span><div><strong>Why does a chatbot make things up?</strong></div></a>
+              <a class="capability-row" href="../part-7/"><span>07</span><div><strong>How does a computer know &quot;puppy&quot; and &quot;dog&quot; mean nearly the same thing?</strong></div></a>
+              <a class="capability-row" href="../part-8/"><span>08</span><div><strong>How do you get a chatbot to answer from your own documents?</strong></div></a>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 02, building with models.</p>
+            <a class="note-link" href="../">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="../../app.js"></script>
+  </body>
+</html>

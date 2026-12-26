@@ -1,0 +1,15 @@
+{
+  "modules": [
+    { "name": "How models work", "from": 1, "to": 8, "outcome": "Explain tokens, sampling, prompts, context, hallucination, embeddings and retrieval." },
+    { "name": "Building with models", "from": 9, "to": 13, "outcome": "Wire up an agent and tools, test it, and build a small question-answering project." },
+    { "name": "Answers you can trust", "from": 14, "to": 19, "outcome": "Manage context, get structured output, fix retrieval and run evals." },
+    { "name": "Running agents for real", "from": 20, "to": 25, "outcome": "Cap loops, design tools, cut cost, trace failures and defend against injection." },
+    { "name": "Choosing and building", "from": 26, "to": 30, "outcome": "Pick the right setting and approach, connect tools and build the capstone agent." }
+  ],
+  "upcoming": {
+    "27": { "title": "Prompt, retrieval or fine-tuning: which one fixes your problem?", "topic": "Prompt, retrieval or fine-tuning" },
+    "28": { "title": "Why does every AI app build its own plug for the same tools?", "topic": "MCP" },
+    "29": { "title": "Build a small agent that survives a bad day", "topic": "Capstone agent" },
+    "30": { "title": "What you know after 30 parts, and what to learn next", "topic": "What to learn next" }
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 7: How does a computer know &quot;puppy&quot; and &quot;dog&quot; mean nearly the same thing? - AI from zero</title>
+    <meta name="description" content="It turns each word into a list of numbers and checks how close the lists are. Part 6 ended on a fix for made-up answers: give the model the right text to quote. To find that text, you first need a way to measure meaning. That's what embeddings do." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-7/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-7/" />
+    <meta property="og:title" content="Part 7: How does a computer know &quot;puppy&quot; and &quot;dog&quot; mean nearly the same thing? - AI from zero" />
+    <meta property="og:description" content="It turns each word into a list of numbers and checks how close the lists are. Part 6 ended on a fix for made-up answers: give the model the right text to quote. To find that text, you first need a way to measure meaning. That's what embeddings do." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-7.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 01 / part 7</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 01 / How models work / Part 7 of 30</p>
+        <h1>How does a computer know &quot;puppy&quot; and &quot;dog&quot; mean nearly the same thing?</h1>
+        <p class="note-lead">It turns each word into a list of numbers and checks how close the lists are. Part 6 ended on a fix for made-up answers: give the model the right text to quote. To find that text, you first need a way to measure meaning. That's what embeddings do.</p>
+        <div class="tag-row">
+          <span>Embeddings</span>
+          <span>Posted Dec 2, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="../images/part-7.png" width="1200" height="1200" alt="Hand-drawn graph with 'how alive' across and 'how big' up. House and truck sit top left. Cat, dog and puppy cluster bottom right, with dog and puppy marked close and dog to truck marked far. Note: two numbers per word here, picked by hand; a real embedding model gives far more, 1,536 per text in one of OpenAI's." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>OpenAI's docs define an embedding as a vector, which is a list of numbers. The distance between two vectors measures how related they are. Small distance, closely related. Large distance, not much.</p>
+          <p>Think of a map. Two cities that sit close on the map are close in real life, and you can tell without knowing anything else about them. An embedding is a map of meaning. &quot;Puppy&quot; lands near &quot;dog&quot;. &quot;Truck&quot; lands far from both.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Try it on graph paper. Draw two axes: how alive across, how big up. Place cat, dog, puppy, truck and house as dots, then measure between them with a ruler. The animals end up in a cluster. That's an embedding with two numbers per word, picked by you. Real ones come from an embedding model. OpenAI's text-embedding-3-small gives 1,536 numbers by default.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="../part-6/">&larr; Part 6: Why models make things up</a>
+          <a class="button button-dark" href="../part-8/">Part 8: Retrieval &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 01 / Parts 1 to 8</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card feature">
+            <div class="card-topline">
+              <span>Module 01</span>
+              <span>/ Parts 1 to 8</span>
+            </div>
+            <h3>How models work</h3>
+            <p>Explain tokens, sampling, prompts, context, hallucination, embeddings and retrieval.</p>
+            <div class="lesson-list">
+              <a class="capability-row" href="../part-1/"><span>01</span><div><strong>Where does a chatbot's answer actually come from?</strong></div></a>
+              <a class="capability-row" href="../part-2/"><span>02</span><div><strong>A chatbot doesn't read words. It reads tokens.</strong></div></a>
+              <a class="capability-row" href="../part-3/"><span>03</span><div><strong>Why does the same question get a different answer each time?</strong></div></a>
+              <a class="capability-row" href="../part-4/"><span>04</span><div><strong>Should you explain what you want, or show it?</strong></div></a>
+              <a class="capability-row" href="../part-5/"><span>05</span><div><strong>Why can a chatbot lose track of something you said early on?</strong></div></a>
+              <a class="capability-row" href="../part-6/"><span>06</span><div><strong>Why does a chatbot make things up?</strong></div></a>
+              <div class="capability-row"><span>07</span><div><strong>How does a computer know &quot;puppy&quot; and &quot;dog&quot; mean nearly the same thing?</strong><p>You are here</p></div></div>
+              <a class="capability-row" href="../part-8/"><span>08</span><div><strong>How do you get a chatbot to answer from your own documents?</strong></div></a>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 02, building with models.</p>
+            <a class="note-link" href="../">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="../../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 11: You built something on top of a model. How do you know it works? - AI from zero</title>
+    <meta name="description" content="You stop judging a handful of examples by eye and run a fixed test instead, called an eval." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-11/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-11/" />
+    <meta property="og:title" content="Part 11: You built something on top of a model. How do you know it works? - AI from zero" />
+    <meta property="og:description" content="You stop judging a handful of examples by eye and run a fixed test instead, called an eval." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-11.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 02 / part 11</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 02 / Building with models / Part 11 of 30</p>
+        <h1>You built something on top of a model. How do you know it works?</h1>
+        <p class="note-lead">You stop judging a handful of examples by eye and run a fixed test instead, called an eval.</p>
+        <div class="tag-row">
+          <span>Evals</span>
+          <span>Posted Dec 6, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="../images/part-11.png" width="1200" height="1200" alt="Hand-drawn comparison: one smooth test drive around the block feels fine but tells you little, while a driving test with parallel parking and a sudden stop uses the same scorecard for every candidate. Below, the exercise: label five reviews, compare with two friends, and the mixed one (great food, slow service) is the likeliest to split you." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>Part 10 showed a model calling tools through an exact slip format. An eval brings the same strictness to checking results. First you write success criteria specific enough to check: &quot;classifies sentiment correctly&quot; instead of &quot;good answers&quot;. Then you build test cases on purpose, including the tricky ones. You score every case automatically wherever you can, by exact match, by a rule written in code, or by another model grading the output, instead of reading a few and deciding it feels right.</p>
+          <p>Think of a driving test next to a single test drive. One smooth drive around the block tells you little. A real driving test has a fixed set of scenarios, parallel parking, a sudden stop, scored the same way for every candidate.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Write five short reviews, including one that mixes a compliment and a complaint, like &quot;the food was great but the service was slow.&quot; Label each positive or negative. Hand the same five to two friends with no explanation and compare labels. The mixed one is the likeliest to split you. That disagreement is what a real eval is built to catch.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="../part-10/">&larr; Part 10: Tool use</a>
+          <a class="button button-dark" href="../part-12/">Part 12: Your first project &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 02 / Parts 9 to 13</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 02</span>
+              <span>/ Parts 9 to 13</span>
+            </div>
+            <h3>Building with models</h3>
+            <p>Wire up an agent and tools, test it, and build a small question-answering project.</p>
+            <div class="lesson-list">
+              <a class="capability-row" href="../part-9/"><span>09</span><div><strong>What do people actually mean when they say an AI agent?</strong></div></a>
+              <a class="capability-row" href="../part-10/"><span>10</span><div><strong>When a chatbot &quot;books a table,&quot; what is actually happening?</strong></div></a>
+              <div class="capability-row"><span>11</span><div><strong>You built something on top of a model. How do you know it works?</strong><p>You are here</p></div></div>
+              <a class="capability-row" href="../part-12/"><span>12</span><div><strong>Can you actually build something with all this?</strong></div></a>
+              <a class="capability-row" href="../part-13/"><span>13</span><div><strong>Once your prompt reaches a model, what else is happening?</strong></div></a>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 03, answers you can trust.</p>
+            <a class="note-link" href="../">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="../../app.js"></script>
+  </body>
+</html>

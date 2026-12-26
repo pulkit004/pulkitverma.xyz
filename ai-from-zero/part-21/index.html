@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 21: Your agent keeps calling a tool wrong. Is the model just bad at this? - AI from zero</title>
+    <meta name="description" content="Part 20 covered the loop that decides when an agent stops. This part covers what the agent sees before it decides what to call." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-21/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-21/" />
+    <meta property="og:title" content="Part 21: Your agent keeps calling a tool wrong. Is the model just bad at this? - AI from zero" />
+    <meta property="og:description" content="Part 20 covered the loop that decides when an agent stops. This part covers what the agent sees before it decides what to call." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-21.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 04 / part 21</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 04 / Running agents for real / Part 21 of 30</p>
+        <h1>Your agent keeps calling a tool wrong. Is the model just bad at this?</h1>
+        <p class="note-lead">Part 20 covered the loop that decides when an agent stops. This part covers what the agent sees before it decides what to call.</p>
+        <div class="tag-row">
+          <span>Tool descriptions</span>
+          <span>Posted Dec 16, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="../images/part-21.png" width="1200" height="1200" alt="Hand-drawn sketch: the same broken tool call gets two error messages. A red box says 'Error 400: Bad Request' and the reader guesses and asks for help; a green box says, for example, 'account number must start with C followed by 5 digits, got 10294' and the reader fixes the call on the next try. Caption: same mistake, only the message changed." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>A tool definition, its name, description, and parameters, is the whole interface a model has to a real system. It never reads your code, only the description. A parameter named &quot;id&quot; leaves it guessing what kind of id, so name parameters so there's only one reading: user_id, not user. Describe the tool the way you'd explain it to a new teammate: what it does, when to use it, when not to, what each parameter means. When a call fails, say what to change. &quot;Error 400: Bad Request&quot; tells a model nothing. &quot;account number must start with C followed by 5 digits, got 10294&quot; gives it something to fix.</p>
+          <p>Picture a new hire's first week on a help desk, handed a field labeled only &quot;ID.&quot; They guess wrong, reasonably. Relabel it &quot;account number, format C plus 5 digits, example C10294,&quot; and the guessing stops.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Write two error messages for one bad tool call, one opaque, one specific. Give a friend the opaque one, ask them to fix the call cold. Then hand them the specific one.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="../part-20/">&larr; Part 20: Agent loops</a>
+          <a class="button button-dark" href="../part-22/">Part 22: Cost and latency &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 04 / Parts 20 to 25</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 04</span>
+              <span>/ Parts 20 to 25</span>
+            </div>
+            <h3>Running agents for real</h3>
+            <p>Cap loops, design tools, cut cost, trace failures and defend against injection.</p>
+            <div class="lesson-list">
+              <a class="capability-row" href="../part-20/"><span>20</span><div><strong>Your agent is on its eleventh tool call. Will it ever stop?</strong></div></a>
+              <div class="capability-row"><span>21</span><div><strong>Your agent keeps calling a tool wrong. Is the model just bad at this?</strong><p>You are here</p></div></div>
+              <a class="capability-row" href="../part-22/"><span>22</span><div><strong>Same task, ten cents one way and two and a half cents another. Why?</strong></div></a>
+              <a class="capability-row" href="../part-23/"><span>23</span><div><strong>Your agent hands you a wrong number and nothing crashed. Where did it break?</strong></div></a>
+              <a class="capability-row" href="../part-24/"><span>24</span><div><strong>Your agent reads a webpage. The page tells it to do something else. Does it listen?</strong></div></a>
+              <a class="capability-row" href="../part-25/"><span>25</span><div><strong>Your agent will get tricked one day. How much damage can it do?</strong></div></a>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 05, choosing and building.</p>
+            <a class="note-link" href="../">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="../../app.js"></script>
+  </body>
+</html>

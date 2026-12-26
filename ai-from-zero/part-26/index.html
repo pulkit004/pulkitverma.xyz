@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 26: Why does a model sometimes pause before it answers? - AI from zero</title>
+    <meta name="description" content="It thinks. Part 25 was about limiting what a tricked agent can touch. This one is about how much work a model does before it answers." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-26/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-26/" />
+    <meta property="og:title" content="Part 26: Why does a model sometimes pause before it answers? - AI from zero" />
+    <meta property="og:description" content="It thinks. Part 25 was about limiting what a tricked agent can touch. This one is about how much work a model does before it answers." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-26.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 05 / part 26</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="../../index.html">Home</a>
+          <a href="../">Course</a>
+          <a href="../../notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 05 / Choosing and building / Part 26 of 30</p>
+        <h1>Why does a model sometimes pause before it answers?</h1>
+        <p class="note-lead">It thinks. Part 25 was about limiting what a tricked agent can touch. This one is about how much work a model does before it answers.</p>
+        <div class="tag-row">
+          <span>Thinking and effort</span>
+          <span>Posted Dec 27, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="../images/part-26.png" width="1200" height="1200" alt="Hand-drawn sketch titled 'Thinking: pause only when it pays'. From a test in the docs at default effort: a question about a capital city barely thinks, 0 to 6 thinking tokens; a pricing problem with two options thinks first, 90 to 163 thinking tokens. Effort sets how readily it thinks: low, medium, high, xhigh, max. Every thinking token is paid as output, seen or not." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>Thinking means the model works through steps before its final answer: it breaks the problem down, tries an approach, checks it. You usually see a short summary or nothing at all. Those steps are still real tokens, and Anthropic's docs say you pay for all of them as output, whether you see them or not.</p>
+          <p>Extended thinking was the first version: you set a fixed thinking budget on every request. The docs now call that legacy. Newer models use adaptive thinking, where the model decides each time whether a request needs reasoning and how much. On Anthropic's newest models, released Dec 21, thinking is always on, and you steer it with an effort level from low to max. In one test in the docs, a question about a capital city took 0 to 6 thinking tokens, and a pricing problem with two options took 90 to 163.</p>
+          <p>Their rule of thumb: thinking adds time, so use it when it will clearly improve the answer, usually on problems with several steps. Lookups, rewrites and small talk don't need it.</p>
+          <p>Picture a cashier. &quot;What does this cost?&quot; gets read off the tag. &quot;Should my coupon go before or after the discount?&quot; gets a minute with a calculator. A calculator for every price check would drive you mad, and a guess on the coupon question would cost you money.</p>
+          <p>Spend thinking where a wrong answer costs more than a few seconds of waiting.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Ask any chat model the docs' example: a $120 jacket is 25% off, you have a $15 coupon, and sales tax is 8%. Which should the store apply first for the lowest total, and what do you pay? Ask once ending with &quot;Answer directly without deliberating,&quot; and once ending with &quot;Please think hard before responding.&quot; Check both against the math: discount first comes to $81.00, coupon first to $85.05. Note which answer is right and how long each took.</p>
+        </div>
+        <div class="signal-list lesson-box">
+          <div class="signal-row"><span>Source / checked Dec 25, 2026</span><strong>Anthropic docs: Extended thinking, Adaptive thinking, Effort and Thinking pages</strong></div>
+          <div class="signal-row"><span>Source / checked Dec 25, 2026</span><strong>Anthropic news: Claude Opus 5.6 announcement, Dec 21, 2026</strong></div>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="../part-25/">&larr; Part 25: Least privilege</a>
+          <span class="button button-light lesson-soon">Part 27: coming soon</span>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 05 / Parts 26 to 30</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 05</span>
+              <span>/ Parts 26 to 30</span>
+            </div>
+            <h3>Choosing and building</h3>
+            <p>Pick the right setting and approach, connect tools and build the capstone agent.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>26</span><div><strong>Why does a model sometimes pause before it answers?</strong><p>You are here</p></div></div>
+              <div class="capability-row"><span>27</span><div><strong>Prompt, retrieval or fine-tuning: which one fixes your problem?</strong><p>Coming soon</p></div></div>
+              <div class="capability-row"><span>28</span><div><strong>Why does every AI app build its own plug for the same tools?</strong><p>Coming soon</p></div></div>
+              <div class="capability-row"><span>29</span><div><strong>Build a small agent that survives a bad day</strong><p>Coming soon</p></div></div>
+              <div class="capability-row"><span>30</span><div><strong>What you know after 30 parts, and what to learn next</strong><p>Coming soon</p></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>This is the last module. It ends with a small agent you build yourself.</p>
+            <a class="note-link" href="../">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="../../app.js"></script>
+  </body>
+</html>
