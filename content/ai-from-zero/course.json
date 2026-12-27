@@ -32,10 +32,6 @@
     }
   ],
   "upcoming": {
-    "27": {
-      "title": "Wrong answers: rewrite the prompt, add retrieval, or fine-tune?",
-      "topic": "Prompt, retrieval or fine-tuning"
-    },
     "28": {
       "title": "Why should every AI app need its own version of the same tool connection?",
       "topic": "MCP"

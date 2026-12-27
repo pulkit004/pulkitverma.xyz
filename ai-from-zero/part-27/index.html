@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 27: Wrong answers: rewrite the prompt, add retrieval, or fine-tune? - AI from zero</title>
+    <meta name="description" content="It depends on what's missing. Part 26 was about how much a model thinks before it answers. This one is about choosing the right fix once you know the answers are wrong." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-27/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-27/" />
+    <meta property="og:title" content="Part 27: Wrong answers: rewrite the prompt, add retrieval, or fine-tune? - AI from zero" />
+    <meta property="og:description" content="It depends on what's missing. Part 26 was about how much a model thinks before it answers. This one is about choosing the right fix once you know the answers are wrong." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-27.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 05 / part 27</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 05 / Choosing and building / Part 27 of 30</p>
+        <h1>Wrong answers: rewrite the prompt, add retrieval, or fine-tune?</h1>
+        <p class="note-lead">It depends on what's missing. Part 26 was about how much a model thinks before it answers. This one is about choosing the right fix once you know the answers are wrong.</p>
+        <div class="tag-row">
+          <span>Prompt, retrieval or fine-tuning</span>
+          <span>Posted Dec 28, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="/ai-from-zero/images/part-27.png" width="1200" height="1200" alt="Hand-drawn sketch titled 'Wrong answers: find what's missing'. Unclear instructions lead to prompting, start here. A fact it doesn't have leads to retrieval, add the source. Behavior that won't stay consistent leads to fine-tuning, after prompts fail. Under about 500 pages? Put it all in the prompt instead." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>Each of the three fixes a different problem. Prompting changes the instructions: use it when the model has what it needs but you haven't said clearly what you want. Retrieval adds knowledge the model doesn't have, like your docs or this week's prices, by fetching the relevant pieces and putting them in the prompt. Fine-tuning changes behavior: you train the model on many examples so it does a task the same way every time.</p>
+          <p>OpenAI's accuracy guide frames these as two separate problems: missing context, which retrieval fixes, and inconsistent behavior, which fine-tuning fixes. It also says &quot;Prompt engineering is typically the best place to start.&quot; Anthropic's retrieval write-up adds a shortcut: if your knowledge base is under 200,000 tokens, about 500 pages, you can put all of it in the prompt and skip retrieval.</p>
+          <p>Picture a new hire getting things wrong. If they misunderstood the task, you explain it better. If they don't have the product manual, you hand it to them. If they know the facts but still file reports in the wrong shape after many reminders, you train them on a stack of good examples. A training course won't help someone who just needed the manual.</p>
+          <p>Find what's missing first: the instructions, the knowledge, or consistent behavior. Then pick the fix.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Sort three failures. One: a support bot quotes last year's refund window. Two: it answers correctly but ignores your &quot;under 50 words&quot; rule. Three: it labels tickets into your team's 40 categories, and even with examples in the prompt, its labels drift from how your team labels them. My answers: retrieval for the first, since a fact is missing. Prompting for the second, by stating the rule plainly with an example. Fine-tuning only for the third, and only after better prompts have failed.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="/ai-from-zero/part-26/">&larr; Part 26: Thinking and effort</a>
+          <span class="button button-light lesson-soon">Part 28: coming soon</span>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 05 / Parts 26 to 30</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 05</span>
+              <span>/ Parts 26 to 30</span>
+            </div>
+            <h3>Choosing and building</h3>
+            <p>Pick the right setting and approach, connect tools and build the capstone agent.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>26</span><div><a class="lesson-link" href="/ai-from-zero/part-26/"><strong>Why does a model sometimes pause before it answers?</strong></a></div></div>
+              <div class="capability-row"><span>27</span><div><strong>Wrong answers: rewrite the prompt, add retrieval, or fine-tune?</strong><p>You are here</p></div></div>
+              <div class="capability-row"><span>28</span><div><strong>Why should every AI app need its own version of the same tool connection?</strong><p>Coming soon</p></div></div>
+              <div class="capability-row"><span>29</span><div><strong>Can you build a small agent you'd trust with real work?</strong><p>Coming soon</p></div></div>
+              <div class="capability-row"><span>30</span><div><strong>Thirty parts in. What do you know now, and what should you learn next?</strong><p>Coming soon</p></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>This is the last module. It ends with a small agent you build yourself.</p>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
