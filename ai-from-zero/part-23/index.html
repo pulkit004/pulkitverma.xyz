@@ -20,8 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../../styles.css" />
-    <link rel="stylesheet" href="../../ai-from-zero/course.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,9 +44,9 @@
           <span>Menu</span>
         </button>
         <nav class="topnav">
-          <a href="../../index.html">Home</a>
-          <a href="../">Course</a>
-          <a href="../../notes/index.html">Notes</a>
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
         </nav>
         <div class="mobile-menu" id="mobile-menu" hidden>
           <div class="mobile-menu-panel">
@@ -57,9 +57,9 @@
               </button>
             </div>
             <nav class="mobile-menu-links" aria-label="Mobile navigation">
-              <a href="../../index.html">Home</a>
-          <a href="../">Course</a>
-          <a href="../../notes/index.html">Notes</a>
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
             </nav>
           </div>
         </div>
@@ -74,7 +74,7 @@
           <span>Posted Dec 18, 2026</span>
         </div>
         <figure class="proof-item lesson-figure">
-          <img src="../images/part-23.png" width="1200" height="1200" alt="Hand-drawn trace of one run, for example: four green spans, invoke_agent, lookup_price, apply_discount and final_answer, each marked ok. lookup_price returns 1999 cents ($19.99), a dashed red circle marks apply_discount doing the math as if 1999 were dollars, and the answer reads $1799.1. Caption: the answer looks fine on its own, only reading the trace span by span shows where it went wrong." loading="lazy" />
+          <img src="/ai-from-zero/images/part-23.png" width="1200" height="1200" alt="Hand-drawn trace of one run, for example: four green spans, invoke_agent, lookup_price, apply_discount and final_answer, each marked ok. lookup_price returns 1999 cents ($19.99), a dashed red circle marks apply_discount doing the math as if 1999 were dollars, and the answer reads $1799.1. Caption: the answer looks fine on its own, only reading the trace span by span shows where it went wrong." loading="lazy" />
         </figure>
         <div class="note-body">
           <p>Once a system takes more than one step, a tool call, then a model call, then formatting, the final answer stops showing where a bad result came from. Observability means recording a trace: everything that happened in one run. Each step is a span, with a name, a start and end time, and a status. When the answer is wrong, you walk the trace span by span instead of staring at the output.</p>
@@ -85,8 +85,8 @@
           <p>Simulate four spans: start the run, look up a price, apply a discount, give the final answer. Every span reports ok. The price lookup returns 1999, meaning cents, nineteen ninety nine dollars. The discount step runs its math on that number as if it were already dollars. The answer comes out $1799.1, which looks fine on its own. Only the trace, read span by span, catches it.</p>
         </div>
         <div class="hero-actions">
-          <a class="button button-light" href="../part-22/">&larr; Part 22: Cost and latency</a>
-          <a class="button button-dark" href="../part-24/">Part 24: Prompt injection &rarr;</a>
+          <a class="button button-light" href="/ai-from-zero/part-22/">&larr; Part 22: Cost and latency</a>
+          <a class="button button-dark" href="/ai-from-zero/part-24/">Part 24: Prompt injection &rarr;</a>
         </div>
       </article>
 
@@ -104,23 +104,23 @@
             <h3>Running agents for real</h3>
             <p>Cap loops, design tools, cut cost, trace failures and defend against injection.</p>
             <div class="lesson-list">
-              <a class="capability-row" href="../part-20/"><span>20</span><div><strong>Your agent is on its eleventh tool call. Will it ever stop?</strong></div></a>
-              <a class="capability-row" href="../part-21/"><span>21</span><div><strong>Your agent keeps calling a tool wrong. Is the model just bad at this?</strong></div></a>
-              <a class="capability-row" href="../part-22/"><span>22</span><div><strong>Same task, ten cents one way and two and a half cents another. Why?</strong></div></a>
+              <div class="capability-row"><span>20</span><div><a class="lesson-link" href="/ai-from-zero/part-20/"><strong>Your agent is on its eleventh tool call. Will it ever stop?</strong></a></div></div>
+              <div class="capability-row"><span>21</span><div><a class="lesson-link" href="/ai-from-zero/part-21/"><strong>Your agent keeps calling a tool wrong. Is the model just bad at this?</strong></a></div></div>
+              <div class="capability-row"><span>22</span><div><a class="lesson-link" href="/ai-from-zero/part-22/"><strong>Same task, ten cents one way and two and a half cents another. Why?</strong></a></div></div>
               <div class="capability-row"><span>23</span><div><strong>Your agent hands you a wrong number and nothing crashed. Where did it break?</strong><p>You are here</p></div></div>
-              <a class="capability-row" href="../part-24/"><span>24</span><div><strong>Your agent reads a webpage. The page tells it to do something else. Does it listen?</strong></div></a>
-              <a class="capability-row" href="../part-25/"><span>25</span><div><strong>Your agent will get tricked one day. How much damage can it do?</strong></div></a>
+              <div class="capability-row"><span>24</span><div><a class="lesson-link" href="/ai-from-zero/part-24/"><strong>Your agent reads a webpage. The page tells it to do something else. Does it listen?</strong></a></div></div>
+              <div class="capability-row"><span>25</span><div><a class="lesson-link" href="/ai-from-zero/part-25/"><strong>Your agent will get tricked one day. How much damage can it do?</strong></a></div></div>
             </div>
           </article>
           <article class="note-card browse-card">
             <p class="section-label">Whole course</p>
             <h3>30 lessons in 5 modules</h3>
             <p>Next up is module 05, choosing and building.</p>
-            <a class="note-link" href="../">See all modules</a>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
           </article>
         </div>
       </section>
     </div>
-    <script src="../../app.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>

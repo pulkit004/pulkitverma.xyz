@@ -20,8 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../../styles.css" />
-    <link rel="stylesheet" href="../../ai-from-zero/course.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,9 +44,9 @@
           <span>Menu</span>
         </button>
         <nav class="topnav">
-          <a href="../../index.html">Home</a>
-          <a href="../">Course</a>
-          <a href="../../notes/index.html">Notes</a>
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
         </nav>
         <div class="mobile-menu" id="mobile-menu" hidden>
           <div class="mobile-menu-panel">
@@ -57,9 +57,9 @@
               </button>
             </div>
             <nav class="mobile-menu-links" aria-label="Mobile navigation">
-              <a href="../../index.html">Home</a>
-          <a href="../">Course</a>
-          <a href="../../notes/index.html">Notes</a>
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
             </nav>
           </div>
         </div>
@@ -74,7 +74,7 @@
           <span>Posted Dec 8, 2026</span>
         </div>
         <figure class="proof-item lesson-figure">
-          <img src="../images/part-13.png" width="1200" height="1200" alt="Hand-drawn sketch: your code calls the model, drawn as a usually reliable vendor on the phone. Three dashed red arrows lead to what can go wrong: it reads the order back wrong (malformed JSON), puts you on hold (rate limit), or drops the line mid-sentence (a hang). A yellow note says HTTP 200 means 'it worked' but says nothing about what's inside, leading to the fix: short timeout, retry, parse before you trust it." loading="lazy" />
+          <img src="/ai-from-zero/images/part-13.png" width="1200" height="1200" alt="Hand-drawn sketch: your code calls the model, drawn as a usually reliable vendor on the phone. Three dashed red arrows lead to what can go wrong: it reads the order back wrong (malformed JSON), puts you on hold (rate limit), or drops the line mid-sentence (a hang). A yellow note says HTTP 200 means 'it worked' but says nothing about what's inside, leading to the fix: short timeout, retry, parse before you trust it." loading="lazy" />
         </figure>
         <div class="note-body">
           <p>Part 12 built a small question-answering tool from parts 7 and 8. This part covers everything around that one call: checking the input, building the prompt, the network request, rate limits (caps on how much you can send per minute), parsing the reply, retrying on failure, and logging what happened.</p>
@@ -86,8 +86,8 @@
           <p>Write a fake function returning valid JSON most of the time, broken JSON sometimes, and a hang rarely. Write a second version with a short timeout and a retry. Run each ten times and count the crashes in each.</p>
         </div>
         <div class="hero-actions">
-          <a class="button button-light" href="../part-12/">&larr; Part 12: Your first project</a>
-          <a class="button button-dark" href="../part-14/">Part 14: Context engineering &rarr;</a>
+          <a class="button button-light" href="/ai-from-zero/part-12/">&larr; Part 12: Your first project</a>
+          <a class="button button-dark" href="/ai-from-zero/part-14/">Part 14: Context engineering &rarr;</a>
         </div>
       </article>
 
@@ -105,10 +105,10 @@
             <h3>Building with models</h3>
             <p>Wire up an agent and tools, test it, and build a small question-answering project.</p>
             <div class="lesson-list">
-              <a class="capability-row" href="../part-9/"><span>09</span><div><strong>What do people actually mean when they say an AI agent?</strong></div></a>
-              <a class="capability-row" href="../part-10/"><span>10</span><div><strong>When a chatbot &quot;books a table,&quot; what is actually happening?</strong></div></a>
-              <a class="capability-row" href="../part-11/"><span>11</span><div><strong>You built something on top of a model. How do you know it works?</strong></div></a>
-              <a class="capability-row" href="../part-12/"><span>12</span><div><strong>Can you actually build something with all this?</strong></div></a>
+              <div class="capability-row"><span>09</span><div><a class="lesson-link" href="/ai-from-zero/part-9/"><strong>What do people actually mean when they say an AI agent?</strong></a></div></div>
+              <div class="capability-row"><span>10</span><div><a class="lesson-link" href="/ai-from-zero/part-10/"><strong>When a chatbot &quot;books a table,&quot; what is actually happening?</strong></a></div></div>
+              <div class="capability-row"><span>11</span><div><a class="lesson-link" href="/ai-from-zero/part-11/"><strong>You built something on top of a model. How do you know it works?</strong></a></div></div>
+              <div class="capability-row"><span>12</span><div><a class="lesson-link" href="/ai-from-zero/part-12/"><strong>Can you actually build something with all this?</strong></a></div></div>
               <div class="capability-row"><span>13</span><div><strong>Once your prompt reaches a model, what else is happening?</strong><p>You are here</p></div></div>
             </div>
           </article>
@@ -116,11 +116,11 @@
             <p class="section-label">Whole course</p>
             <h3>30 lessons in 5 modules</h3>
             <p>Next up is module 03, answers you can trust.</p>
-            <a class="note-link" href="../">See all modules</a>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
           </article>
         </div>
       </section>
     </div>
-    <script src="../../app.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>

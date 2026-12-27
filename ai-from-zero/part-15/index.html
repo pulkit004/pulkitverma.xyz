@@ -20,8 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../../styles.css" />
-    <link rel="stylesheet" href="../../ai-from-zero/course.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,9 +44,9 @@
           <span>Menu</span>
         </button>
         <nav class="topnav">
-          <a href="../../index.html">Home</a>
-          <a href="../">Course</a>
-          <a href="../../notes/index.html">Notes</a>
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
         </nav>
         <div class="mobile-menu" id="mobile-menu" hidden>
           <div class="mobile-menu-panel">
@@ -57,9 +57,9 @@
               </button>
             </div>
             <nav class="mobile-menu-links" aria-label="Mobile navigation">
-              <a href="../../index.html">Home</a>
-          <a href="../">Course</a>
-          <a href="../../notes/index.html">Notes</a>
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
             </nav>
           </div>
         </div>
@@ -74,7 +74,7 @@
           <span>Posted Dec 10, 2026</span>
         </div>
         <figure class="proof-item lesson-figure">
-          <img src="../images/part-15.png" width="1200" height="1200" alt="Hand-drawn comparison: a red free-text box labelled 'describe your issue' lets the model write prose, missing fields and wrong types, while a green box of fixed checkboxes (a schema) makes some bad answers impossible, though a few boxes are missing. Below, for example, 10 fake model calls: a plain JSON parser crashes on about 3 and lets about 3 through in the wrong shape; extract, validate and retry once gives about 9 in 10 valid." loading="lazy" />
+          <img src="/ai-from-zero/images/part-15.png" width="1200" height="1200" alt="Hand-drawn comparison: a red free-text box labelled 'describe your issue' lets the model write prose, missing fields and wrong types, while a green box of fixed checkboxes (a schema) makes some bad answers impossible, though a few boxes are missing. Below, for example, 10 fake model calls: a plain JSON parser crashes on about 3 and lets about 3 through in the wrong shape; extract, validate and retry once gives about 9 in 10 valid." loading="lazy" />
         </figure>
         <div class="note-body">
           <p>Part 14 covered what goes into the context window. This part is about what comes back out.</p>
@@ -86,8 +86,8 @@
           <p>Write a fake model function returning clean JSON 4 times in 10, JSON wrapped in a sentence 3 times, and a missing or wrong-typed field the rest. A plain JSON parser crashes on about 3 calls in 10 and quietly accepts the wrong shape on 3 more. Extract the JSON block, validate it, retry once on failure: about 9 in 10 come back valid.</p>
         </div>
         <div class="hero-actions">
-          <a class="button button-light" href="../part-14/">&larr; Part 14: Context engineering</a>
-          <a class="button button-dark" href="../part-16/">Part 16: Chunking &rarr;</a>
+          <a class="button button-light" href="/ai-from-zero/part-14/">&larr; Part 14: Context engineering</a>
+          <a class="button button-dark" href="/ai-from-zero/part-16/">Part 16: Chunking &rarr;</a>
         </div>
       </article>
 
@@ -105,23 +105,23 @@
             <h3>Answers you can trust</h3>
             <p>Manage context, get structured output, fix retrieval and run evals.</p>
             <div class="lesson-list">
-              <a class="capability-row" href="../part-14/"><span>14</span><div><strong>Why do answers get worse deep into a long back-and-forth?</strong></div></a>
+              <div class="capability-row"><span>14</span><div><a class="lesson-link" href="/ai-from-zero/part-14/"><strong>Why do answers get worse deep into a long back-and-forth?</strong></a></div></div>
               <div class="capability-row"><span>15</span><div><strong>You ask for JSON. Why does your code still crash reading it?</strong><p>You are here</p></div></div>
-              <a class="capability-row" href="../part-16/"><span>16</span><div><strong>The retrieved chunk reads perfectly. Why is the answer still wrong?</strong></div></a>
-              <a class="capability-row" href="../part-17/"><span>17</span><div><strong>You search by meaning and still miss the exact error code. Why?</strong></div></a>
-              <a class="capability-row" href="../part-18/"><span>18</span><div><strong>You tweak a prompt and five outputs look better. Are they?</strong></div></a>
-              <a class="capability-row" href="../part-19/"><span>19</span><div><strong>Who grades the model's homework?</strong></div></a>
+              <div class="capability-row"><span>16</span><div><a class="lesson-link" href="/ai-from-zero/part-16/"><strong>The retrieved chunk reads perfectly. Why is the answer still wrong?</strong></a></div></div>
+              <div class="capability-row"><span>17</span><div><a class="lesson-link" href="/ai-from-zero/part-17/"><strong>You search by meaning and still miss the exact error code. Why?</strong></a></div></div>
+              <div class="capability-row"><span>18</span><div><a class="lesson-link" href="/ai-from-zero/part-18/"><strong>You tweak a prompt and five outputs look better. Are they?</strong></a></div></div>
+              <div class="capability-row"><span>19</span><div><a class="lesson-link" href="/ai-from-zero/part-19/"><strong>Who grades the model's homework?</strong></a></div></div>
             </div>
           </article>
           <article class="note-card browse-card">
             <p class="section-label">Whole course</p>
             <h3>30 lessons in 5 modules</h3>
             <p>Next up is module 04, running agents for real.</p>
-            <a class="note-link" href="../">See all modules</a>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
           </article>
         </div>
       </section>
     </div>
-    <script src="../../app.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>

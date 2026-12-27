@@ -67,7 +67,7 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com" />
       rel="stylesheet"
     />`;
 
-function page({ root, title, description, path, image, eyebrow, subtle, nav, body }) {
+function page({ title, description, path, image, eyebrow, subtle, nav, body }) {
   const links = nav.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("\n          ");
   const url = SITE + path;
   const img = image ? `\n    <meta property="og:image" content="${SITE}/ai-from-zero/images/${image}" />` : "";
@@ -87,8 +87,8 @@ function page({ root, title, description, path, image, eyebrow, subtle, nav, bod
     <meta property="og:site_name" content="Pulkit Verma" />${img}
     <meta name="twitter:card" content="summary_large_image" />
     ${FONTS}
-    <link rel="stylesheet" href="${root}styles.css" />
-    <link rel="stylesheet" href="${root}ai-from-zero/course.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -129,27 +129,27 @@ function page({ root, title, description, path, image, eyebrow, subtle, nav, bod
       </header>
 ${body}
     </div>
-    <script src="${root}app.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>
 `;
 }
 
-// A lesson row in a module card. `base` is the path from the current page to /ai-from-zero/.
-function row(n, base, current) {
+// A lesson row in a module card.
+function row(n, current) {
   const it = info(n);
   const title = esc(it.title);
   if (n === current)
     return `<div class="capability-row"><span>${pad(n)}</span><div><strong>${title}</strong><p>You are here</p></div></div>`;
   if (parts.has(n))
-    return `<a class="capability-row" href="${base}part-${n}/"><span>${pad(n)}</span><div><strong>${title}</strong></div></a>`;
+    return `<div class="capability-row"><span>${pad(n)}</span><div><a class="lesson-link" href="/ai-from-zero/part-${n}/"><strong>${title}</strong></a></div></div>`;
   return `<div class="capability-row"><span>${pad(n)}</span><div><strong>${title}</strong><p>Coming soon</p></div></div>`;
 }
 
-function moduleCard(i, base, current) {
+function moduleCard(i, current) {
   const m = course.modules[i];
   const rows = [];
-  for (let n = m.from; n <= m.to; n++) rows.push(row(n, base, current));
+  for (let n = m.from; n <= m.to; n++) rows.push(row(n, current));
   return `          <article class="note-card${i === 0 ? " feature" : ""}">
             <div class="card-topline">
               <span>Module ${pad(i + 1)}</span>
@@ -180,7 +180,7 @@ const homeBody = `
             answers it with an everyday picture, and ends with something you can try.
           </p>
           <div class="hero-actions">
-            <a class="button button-dark" href="./part-1/">Start with part 1</a>
+            <a class="button button-dark" href="/ai-from-zero/part-1/">Start with part 1</a>
             <a class="button button-light" href="#modules">See all ${course.modules.length} modules</a>
           </div>
           <div class="proof-strip">
@@ -235,7 +235,7 @@ const homeBody = `
           and each lesson stands on its own if you only need one idea.
         </p>
         <div class="notes-grid">
-${course.modules.map((_, i) => moduleCard(i, "./")).join("\n")}
+${course.modules.map((_, i) => moduleCard(i)).join("\n")}
         </div>
       </section>
 
@@ -248,37 +248,35 @@ ${course.modules.map((_, i) => moduleCard(i, "./")).join("\n")}
           <p class="section-label">Where this came from</p>
           <h3>Started as a daily LinkedIn series</h3>
           <p>
-            One post a day from ${fmtDate(parts.get(published[0]).posted)}. Each lesson keeps the post
-            and adds its sketch and the full exercise.
+            One post a day from ${fmtDate(parts.get(published[0]).posted)}. Each lesson keeps the post,
+            with its sketch and its exercise.
           </p>
           <div class="hero-actions">
-            <a class="button button-dark" href="./part-1/">Start with part 1</a>
+            <a class="button button-dark" href="/ai-from-zero/part-1/">Start with part 1</a>
             <a class="button button-light" href="${LINKEDIN}" target="_blank" rel="noreferrer">Follow on LinkedIn</a>
           </div>
         </article>
         <aside class="contact-panel">
           <p class="section-label">Elsewhere on the site</p>
-          <a href="../index.html">Home</a>
-          <a href="../notes/index.html">Technical notes</a>
-          <a href="../index.html#work">Selected work</a>
+          <a href="/">Home</a>
+          <a href="/notes/index.html">Technical notes</a>
+          <a href="/#work">Selected work</a>
         </aside>
       </section>`;
 
-const NAV_HOME = [["Home", "../index.html"], ["Course", "./"], ["Notes", "../notes/index.html"]];
-const NAV_PART = [["Home", "../../index.html"], ["Course", "../"], ["Notes", "../../notes/index.html"]];
+const NAV = [["Home", "/"], ["Course", "/ai-from-zero/"], ["Notes", "/notes/index.html"]];
 
 mkdirSync(OUT, { recursive: true });
 writeFileSync(
   join(OUT, "index.html"),
   page({
-    root: "../",
     title: "AI from zero: a free course - Pulkit Verma",
     description: `A free course in ${total} short lessons, from how a chatbot guesses its next word to building an AI agent you can trust.`,
     path: "/ai-from-zero/",
     image: "part-2.png",
     eyebrow: "AI from zero",
     subtle: `Free course / ${total} lessons`,
-    nav: NAV_HOME,
+    nav: NAV,
     body: homeBody,
   })
 );
@@ -291,18 +289,18 @@ for (const n of published) {
   const prev = info(n - 1);
   const next = info(n + 1);
   const prevBtn = prev
-    ? `<a class="button button-light" href="../part-${n - 1}/">&larr; Part ${n - 1}: ${esc(prev.topic)}</a>`
-    : `<a class="button button-light" href="../">&larr; Course home</a>`;
+    ? `<a class="button button-light" href="/ai-from-zero/part-${n - 1}/">&larr; Part ${n - 1}: ${esc(prev.topic)}</a>`
+    : `<a class="button button-light" href="/ai-from-zero/">&larr; Course home</a>`;
   let nextBtn;
   if (next && parts.has(n + 1))
-    nextBtn = `<a class="button button-dark" href="../part-${n + 1}/">Part ${n + 1}: ${esc(next.topic)} &rarr;</a>`;
+    nextBtn = `<a class="button button-dark" href="/ai-from-zero/part-${n + 1}/">Part ${n + 1}: ${esc(next.topic)} &rarr;</a>`;
   else if (next) nextBtn = `<span class="button button-light lesson-soon">Part ${n + 1}: coming soon</span>`;
-  else nextBtn = `<a class="button button-dark" href="../">Back to the course &rarr;</a>`;
+  else nextBtn = `<a class="button button-dark" href="/ai-from-zero/">Back to the course &rarr;</a>`;
 
   const figure = p.image
     ? `
         <figure class="proof-item lesson-figure">
-          <img src="../images/${esc(p.image)}" width="1200" height="1200" alt="${esc(p.alt || "")}" loading="lazy" />
+          <img src="/ai-from-zero/images/${esc(p.image)}" width="1200" height="1200" alt="${esc(p.alt || "")}" loading="lazy" />
         </figure>`
     : "";
   const tryBox = p.tryThis
@@ -348,7 +346,7 @@ for (const n of published) {
           <p class="section-meta">Module ${pad(mi + 1)} / Parts ${mod.from} to ${mod.to}</p>
         </div>
         <div class="notes-grid">
-${moduleCard(mi, "../", n)}
+${moduleCard(mi, n)}
           <article class="note-card browse-card">
             <p class="section-label">Whole course</p>
             <h3>${total} lessons in ${course.modules.length} modules</h3>
@@ -357,7 +355,7 @@ ${moduleCard(mi, "../", n)}
                 ? `Next up is module ${pad(mi + 2)}, ${esc(nextModule.name.toLowerCase())}.`
                 : "This is the last module. It ends with a small agent you build yourself."
             }</p>
-            <a class="note-link" href="../">See all modules</a>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
           </article>
         </div>
       </section>`;
@@ -366,14 +364,13 @@ ${moduleCard(mi, "../", n)}
   writeFileSync(
     join(OUT, `part-${n}`, "index.html"),
     page({
-      root: "../../",
       title: `Part ${n}: ${p.title} - AI from zero`,
       description: p.lead,
       path: `/ai-from-zero/part-${n}/`,
       image: p.image,
       eyebrow: "AI from zero",
       subtle: `Module ${pad(mi + 1)} / part ${n}`,
-      nav: NAV_PART,
+      nav: NAV,
       body,
     })
   );
