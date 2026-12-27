@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 12: Can you actually build something with all this? - AI from zero</title>
+    <meta name="description" content="Yes. A tiny question-answering tool over your own notes, built from parts 7 and 8." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-12/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-12/" />
+    <meta property="og:title" content="Part 12: Can you actually build something with all this? - AI from zero" />
+    <meta property="og:description" content="Yes. A tiny question-answering tool over your own notes, built from parts 7 and 8." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-12.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 02 / part 12</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 02 / Building with models / Part 12 of 30</p>
+        <h1>Can you actually build something with all this?</h1>
+        <p class="note-lead">Yes. A tiny question-answering tool over your own notes, built from parts 7 and 8.</p>
+        <div class="tag-row">
+          <span>Your first project</span>
+          <span>Posted Dec 7, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="/ai-from-zero/images/part-12.png" width="1200" height="1200" alt="Hand-drawn sketch: the question 'find something quickly in a sorted list' points at five example cards. Counting every word, a dashed red arrow lands on the wrong card, stack; with filler crossed out, 'sorted' is left and a green arrow lands on binary search. Only that card's text goes to the model as context, and the answer is built only from it." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>Part 11 said you test what you build instead of judging it by eye. This project is what you test.</p>
+          <p>The pipeline has four steps. Split your documents into chunks. Turn each chunk into an embedding, a list of numbers that captures its meaning (part 7). When a question comes in, embed it too, and find the chunk whose numbers sit closest to it. Hand the model only that chunk as context and tell it to answer from that alone, which is RAG from part 8.</p>
+          <p>It's an open-book exam where you first find the right page. A librarian who understands the subject finds it even without your exact words. A lazy librarian just counts shared words, and can hand you the wrong page confidently.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Write five one-line facts on five cards. Pick a question whose answer sits on only one card, sharing just one key word with it. Count how many words your question shares with each card. The card with the most shared words &quot;wins&quot;, often the wrong one, because small words like &quot;a&quot; and &quot;in&quot; pad every score. Cross those out and count again. The right card usually wins once the filler is gone.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="/ai-from-zero/part-11/">&larr; Part 11: Evals</a>
+          <a class="button button-dark" href="/ai-from-zero/part-13/">Part 13: Pieces of a real AI app &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 02 / Parts 9 to 13</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 02</span>
+              <span>/ Parts 9 to 13</span>
+            </div>
+            <h3>Building with models</h3>
+            <p>Wire up an agent and tools, test it, and build a small question-answering project.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>09</span><div><a class="lesson-link" href="/ai-from-zero/part-9/"><strong>What do people actually mean when they say an AI agent?</strong></a></div></div>
+              <div class="capability-row"><span>10</span><div><a class="lesson-link" href="/ai-from-zero/part-10/"><strong>When a chatbot &quot;books a table,&quot; what is actually happening?</strong></a></div></div>
+              <div class="capability-row"><span>11</span><div><a class="lesson-link" href="/ai-from-zero/part-11/"><strong>You built something on top of a model. How do you know it works?</strong></a></div></div>
+              <div class="capability-row"><span>12</span><div><strong>Can you actually build something with all this?</strong><p>You are here</p></div></div>
+              <div class="capability-row"><span>13</span><div><a class="lesson-link" href="/ai-from-zero/part-13/"><strong>Once your prompt reaches a model, what else is happening?</strong></a></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 03, answers you can trust.</p>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

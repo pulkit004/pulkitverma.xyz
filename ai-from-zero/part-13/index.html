@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 13: Once your prompt reaches a model, what else is happening? - AI from zero</title>
+    <meta name="description" content="Quite a lot. Calling the model's API, the web service your code sends prompts to, is a small slice of a real system." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-13/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-13/" />
+    <meta property="og:title" content="Part 13: Once your prompt reaches a model, what else is happening? - AI from zero" />
+    <meta property="og:description" content="Quite a lot. Calling the model's API, the web service your code sends prompts to, is a small slice of a real system." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-13.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 02 / part 13</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 02 / Building with models / Part 13 of 30</p>
+        <h1>Once your prompt reaches a model, what else is happening?</h1>
+        <p class="note-lead">Quite a lot. Calling the model's API, the web service your code sends prompts to, is a small slice of a real system.</p>
+        <div class="tag-row">
+          <span>Pieces of a real AI app</span>
+          <span>Posted Dec 8, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="/ai-from-zero/images/part-13.png" width="1200" height="1200" alt="Hand-drawn sketch: your code calls the model, drawn as a usually reliable vendor on the phone. Three dashed red arrows lead to what can go wrong: it reads the order back wrong (malformed JSON), puts you on hold (rate limit), or drops the line mid-sentence (a hang). A yellow note says HTTP 200 means 'it worked' but says nothing about what's inside, leading to the fix: short timeout, retry, parse before you trust it." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>Part 12 built a small question-answering tool from parts 7 and 8. This part covers everything around that one call: checking the input, building the prompt, the network request, rate limits (caps on how much you can send per minute), parsing the reply, retrying on failure, and logging what happened.</p>
+          <p>An HTTP 200 response, the usual &quot;it worked&quot; signal, says nothing about whether the content inside is usable. Anthropic's docs on structured outputs warn that without that feature, Claude can return malformed JSON, text in a structured format that fails to parse. A successful call and a correct answer are different things, and your code has to handle the gap.</p>
+          <p>Think of a vendor on the phone who is usually reliable but sometimes reads your order back wrong, puts you on hold, or drops the line mid-sentence. A good plan covers all three.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Write a fake function returning valid JSON most of the time, broken JSON sometimes, and a hang rarely. Write a second version with a short timeout and a retry. Run each ten times and count the crashes in each.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="/ai-from-zero/part-12/">&larr; Part 12: Your first project</a>
+          <a class="button button-dark" href="/ai-from-zero/part-14/">Part 14: Context engineering &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 02 / Parts 9 to 13</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 02</span>
+              <span>/ Parts 9 to 13</span>
+            </div>
+            <h3>Building with models</h3>
+            <p>Wire up an agent and tools, test it, and build a small question-answering project.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>09</span><div><a class="lesson-link" href="/ai-from-zero/part-9/"><strong>What do people actually mean when they say an AI agent?</strong></a></div></div>
+              <div class="capability-row"><span>10</span><div><a class="lesson-link" href="/ai-from-zero/part-10/"><strong>When a chatbot &quot;books a table,&quot; what is actually happening?</strong></a></div></div>
+              <div class="capability-row"><span>11</span><div><a class="lesson-link" href="/ai-from-zero/part-11/"><strong>You built something on top of a model. How do you know it works?</strong></a></div></div>
+              <div class="capability-row"><span>12</span><div><a class="lesson-link" href="/ai-from-zero/part-12/"><strong>Can you actually build something with all this?</strong></a></div></div>
+              <div class="capability-row"><span>13</span><div><strong>Once your prompt reaches a model, what else is happening?</strong><p>You are here</p></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 03, answers you can trust.</p>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

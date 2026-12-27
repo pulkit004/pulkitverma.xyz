@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 9: What do people actually mean when they say an AI agent? - AI from zero</title>
+    <meta name="description" content="An agent is a model wired into a loop with a set of tools. The model itself is the same kind you have met in every earlier part." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-9/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-9/" />
+    <meta property="og:title" content="Part 9: What do people actually mean when they say an AI agent? - AI from zero" />
+    <meta property="og:description" content="An agent is a model wired into a loop with a set of tools. The model itself is the same kind you have met in every earlier part." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-9.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 02 / part 9</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 02 / Building with models / Part 9 of 30</p>
+        <h1>What do people actually mean when they say an AI agent?</h1>
+        <p class="note-lead">An agent is a model wired into a loop with a set of tools. The model itself is the same kind you have met in every earlier part.</p>
+        <div class="tag-row">
+          <span>What an agent is</span>
+          <span>Posted Dec 4, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="/ai-from-zero/images/part-9.png" width="1200" height="1200" alt="Hand-drawn flowchart of an agent loop: you ask something that needs two facts, a friend goes on hold and checks the binder, then decides 'one more check, or answer now?'. 'One more check' loops back up to the binder; 'answer now' leads to the friend answering." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>Part 8 showed a model pulling in the right pages before it answers. An agent goes further. On every turn it makes one choice: call a tool for more information, or stop and answer. If it calls a tool, your code runs it and hands back the result. The model reads the updated picture and chooses again, maybe many times, before it decides it has enough.</p>
+          <p>So the agent behaviour comes from the loop and the tools, with the model deciding when to stop.</p>
+          <p>Picture a research assistant on a phone call who cannot look anything up alone. Each time they need a fact, they put you on hold, check a binder, and come back. Then they decide: one more check, or answer now. That hold-and-check pattern, repeated until they are satisfied, is the loop.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Ask a friend something needing two lookups, like how many days until a cousin's birthday and what weekday that lands on. Each time they need a fact, they say &quot;hold on&quot; and you feed them a made-up number. Count the holds before they answer.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="/ai-from-zero/part-8/">&larr; Part 8: Retrieval</a>
+          <a class="button button-dark" href="/ai-from-zero/part-10/">Part 10: Tool use &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 02 / Parts 9 to 13</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 02</span>
+              <span>/ Parts 9 to 13</span>
+            </div>
+            <h3>Building with models</h3>
+            <p>Wire up an agent and tools, test it, and build a small question-answering project.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>09</span><div><strong>What do people actually mean when they say an AI agent?</strong><p>You are here</p></div></div>
+              <div class="capability-row"><span>10</span><div><a class="lesson-link" href="/ai-from-zero/part-10/"><strong>When a chatbot &quot;books a table,&quot; what is actually happening?</strong></a></div></div>
+              <div class="capability-row"><span>11</span><div><a class="lesson-link" href="/ai-from-zero/part-11/"><strong>You built something on top of a model. How do you know it works?</strong></a></div></div>
+              <div class="capability-row"><span>12</span><div><a class="lesson-link" href="/ai-from-zero/part-12/"><strong>Can you actually build something with all this?</strong></a></div></div>
+              <div class="capability-row"><span>13</span><div><a class="lesson-link" href="/ai-from-zero/part-13/"><strong>Once your prompt reaches a model, what else is happening?</strong></a></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 03, answers you can trust.</p>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

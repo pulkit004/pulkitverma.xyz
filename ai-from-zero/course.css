@@ -1,0 +1,53 @@
+/* AI from zero course: the few additions the lesson pages need.
+   Everything else comes from /styles.css unchanged, using its tokens. */
+
+.lesson-list {
+  margin-top: 16px;
+}
+
+.lesson-figure,
+.lesson-box {
+  max-width: 66ch;
+  margin: 28px 0 0;
+}
+
+.lesson-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lesson-box p {
+  margin: 8px 0 0;
+  line-height: 1.65;
+}
+
+.lesson-code {
+  margin: 12px 0 0;
+  padding: 14px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  font-family: "Space Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.lesson-soon {
+  color: var(--muted-2);
+}
+
+.lesson-link strong {
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 28, 24, 0.3);
+  text-underline-offset: 4px;
+}
+
+.lesson-link:hover strong {
+  text-decoration-color: var(--ink);
+}
+
+.note-article .hero-actions .button {
+  white-space: normal;
+  text-align: center;
+}

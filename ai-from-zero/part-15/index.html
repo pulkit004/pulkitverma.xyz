@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 15: You ask for JSON. Why does your code still crash reading it? - AI from zero</title>
+    <meta name="description" content="Because &quot;please return JSON&quot; is a request, not a constraint. The model can still wrap it in a sentence, or drop a field." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-15/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-15/" />
+    <meta property="og:title" content="Part 15: You ask for JSON. Why does your code still crash reading it? - AI from zero" />
+    <meta property="og:description" content="Because &quot;please return JSON&quot; is a request, not a constraint. The model can still wrap it in a sentence, or drop a field." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-15.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 03 / part 15</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 03 / Answers you can trust / Part 15 of 30</p>
+        <h1>You ask for JSON. Why does your code still crash reading it?</h1>
+        <p class="note-lead">Because &quot;please return JSON&quot; is a request, not a constraint. The model can still wrap it in a sentence, or drop a field.</p>
+        <div class="tag-row">
+          <span>Structured outputs</span>
+          <span>Posted Dec 10, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="/ai-from-zero/images/part-15.png" width="1200" height="1200" alt="Hand-drawn comparison: a red free-text box labelled 'describe your issue' lets the model write prose, missing fields and wrong types, while a green box of fixed checkboxes (a schema) makes some bad answers impossible, though a few boxes are missing. Below, for example, 10 fake model calls: a plain JSON parser crashes on about 3 and lets about 3 through in the wrong shape; extract, validate and retry once gives about 9 in 10 valid." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>Part 14 covered what goes into the context window. This part is about what comes back out.</p>
+          <p>Structured outputs constrain a model's response at generation time, so it can only produce tokens matching a schema you give it, a description of the fields and types you expect. Anthropic's docs call the result &quot;always valid,&quot; &quot;type safe,&quot; and &quot;reliable.&quot; The guarantee has edges: no recursive schemas, no numeric minimums, limited regex. Some client library helpers drop an unsupported constraint from what the model sees, then check the reply for it.</p>
+          <p>Think of a free text box labeled &quot;describe your issue&quot; next to fixed checkboxes. The checkboxes make some bad answers impossible to submit. A missing checkbox is still your problem to catch.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Write a fake model function returning clean JSON 4 times in 10, JSON wrapped in a sentence 3 times, and a missing or wrong-typed field the rest. A plain JSON parser crashes on about 3 calls in 10 and quietly accepts the wrong shape on 3 more. Extract the JSON block, validate it, retry once on failure: about 9 in 10 come back valid.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="/ai-from-zero/part-14/">&larr; Part 14: Context engineering</a>
+          <a class="button button-dark" href="/ai-from-zero/part-16/">Part 16: Chunking &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 03 / Parts 14 to 19</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 03</span>
+              <span>/ Parts 14 to 19</span>
+            </div>
+            <h3>Answers you can trust</h3>
+            <p>Manage context, get structured output, fix retrieval and run evals.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>14</span><div><a class="lesson-link" href="/ai-from-zero/part-14/"><strong>Why do answers get worse deep into a long back-and-forth?</strong></a></div></div>
+              <div class="capability-row"><span>15</span><div><strong>You ask for JSON. Why does your code still crash reading it?</strong><p>You are here</p></div></div>
+              <div class="capability-row"><span>16</span><div><a class="lesson-link" href="/ai-from-zero/part-16/"><strong>The retrieved chunk reads perfectly. Why is the answer still wrong?</strong></a></div></div>
+              <div class="capability-row"><span>17</span><div><a class="lesson-link" href="/ai-from-zero/part-17/"><strong>You search by meaning and still miss the exact error code. Why?</strong></a></div></div>
+              <div class="capability-row"><span>18</span><div><a class="lesson-link" href="/ai-from-zero/part-18/"><strong>You tweak a prompt and five outputs look better. Are they?</strong></a></div></div>
+              <div class="capability-row"><span>19</span><div><a class="lesson-link" href="/ai-from-zero/part-19/"><strong>Who grades the model's homework?</strong></a></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 04, running agents for real.</p>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

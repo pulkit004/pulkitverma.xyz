@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 4: Should you explain what you want, or show it? - AI from zero</title>
+    <meta name="description" content="Often, show it. Part 3 explained that a model picks each token with a weighted draw, which is why answers vary. Examples are one of the most reliable ways to make them consistent." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-4/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-4/" />
+    <meta property="og:title" content="Part 4: Should you explain what you want, or show it? - AI from zero" />
+    <meta property="og:description" content="Often, show it. Part 3 explained that a model picks each token with a weighted draw, which is why answers vary. Examples are one of the most reliable ways to make them consistent." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-4.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 01 / part 4</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 01 / How models work / Part 4 of 30</p>
+        <h1>Should you explain what you want, or show it?</h1>
+        <p class="note-lead">Often, show it. Part 3 explained that a model picks each token with a weighted draw, which is why answers vary. Examples are one of the most reliable ways to make them consistent.</p>
+        <div class="tag-row">
+          <span>Showing an example</span>
+          <span>Posted Nov 29, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="/ai-from-zero/images/part-4.png" width="1200" height="1200" alt="Hand-drawn sketch comparing two prompts. Left, an instruction to label a review positive or negative, which could come back as 'Positive', 'positive.' or 'The sentiment is positive.' Right, two labelled example reviews followed by the new one, which comes back as 'positive'. Below: apple -&gt; APPLE, dog -&gt; DOG, cat -&gt; ?, with the note 'no rule written, the examples are the rule'." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>You can tell a model what you want in words: &quot;label each review positive or negative.&quot; That's an instruction, and it leaves a lot open. Should the answer say Positive, positive, or &quot;The sentiment is positive&quot;? The model has to guess.</p>
+          <p>Or you can show it two or three finished examples first, then the new case. The model continues the pattern, exact format included. This is called few-shot prompting. A 2020 paper, &quot;Language Models are Few-Shot Learners&quot;, showed GPT-3 doing new tasks from a few examples written into the prompt, with no extra training. Anthropic's prompting guide calls examples one of the most reliable ways to steer format, tone and structure, and suggests three to five.</p>
+          <p>One catch: the model copies more than you meant. If every example opens with &quot;Great review!&quot;, its answers may too. Make your examples differ in the ways that don't matter.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Try it on paper. Write &quot;apple -&gt; APPLE, dog -&gt; DOG, cat -&gt;&quot; and hand it to a friend with no explanation. They'll probably write CAT. You never stated the rule. The examples did.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="/ai-from-zero/part-3/">&larr; Part 3: Why answers vary</a>
+          <a class="button button-dark" href="/ai-from-zero/part-5/">Part 5: The context window &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 01 / Parts 1 to 8</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card feature">
+            <div class="card-topline">
+              <span>Module 01</span>
+              <span>/ Parts 1 to 8</span>
+            </div>
+            <h3>How models work</h3>
+            <p>Explain tokens, sampling, prompts, context, hallucination, embeddings and retrieval.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>01</span><div><a class="lesson-link" href="/ai-from-zero/part-1/"><strong>Where does a chatbot's answer actually come from?</strong></a></div></div>
+              <div class="capability-row"><span>02</span><div><a class="lesson-link" href="/ai-from-zero/part-2/"><strong>A chatbot doesn't read words. It reads tokens.</strong></a></div></div>
+              <div class="capability-row"><span>03</span><div><a class="lesson-link" href="/ai-from-zero/part-3/"><strong>Why does the same question get a different answer each time?</strong></a></div></div>
+              <div class="capability-row"><span>04</span><div><strong>Should you explain what you want, or show it?</strong><p>You are here</p></div></div>
+              <div class="capability-row"><span>05</span><div><a class="lesson-link" href="/ai-from-zero/part-5/"><strong>Why can a chatbot lose track of something you said early on?</strong></a></div></div>
+              <div class="capability-row"><span>06</span><div><a class="lesson-link" href="/ai-from-zero/part-6/"><strong>Why does a chatbot make things up?</strong></a></div></div>
+              <div class="capability-row"><span>07</span><div><a class="lesson-link" href="/ai-from-zero/part-7/"><strong>How does a computer know &quot;puppy&quot; and &quot;dog&quot; mean nearly the same thing?</strong></a></div></div>
+              <div class="capability-row"><span>08</span><div><a class="lesson-link" href="/ai-from-zero/part-8/"><strong>How do you get a chatbot to answer from your own documents?</strong></a></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 02, building with models.</p>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

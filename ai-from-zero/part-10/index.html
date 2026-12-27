@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 10: When a chatbot &quot;books a table,&quot; what is actually happening? - AI from zero</title>
+    <meta name="description" content="The model never touches anything itself. It writes down what it wants done, in an exact format, and your code does it." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-10/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-10/" />
+    <meta property="og:title" content="Part 10: When a chatbot &quot;books a table,&quot; what is actually happening? - AI from zero" />
+    <meta property="og:description" content="The model never touches anything itself. It writes down what it wants done, in an exact format, and your code does it." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-10.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 02 / part 10</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 02 / Building with models / Part 10 of 30</p>
+        <h1>When a chatbot &quot;books a table,&quot; what is actually happening?</h1>
+        <p class="note-lead">The model never touches anything itself. It writes down what it wants done, in an exact format, and your code does it.</p>
+        <div class="tag-row">
+          <span>Tool use</span>
+          <span>Posted Dec 5, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="/ai-from-zero/images/part-10.png" width="1200" height="1200" alt="Hand-drawn flowchart of tool use as a restaurant order: you tell the waiter what you want, the waiter writes a slip with dish, spice level and price limit, the kitchen reads only the slip, and the plate comes back without the waiter touching a stove. Caption: the model writes the order, your code runs the kitchen." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>Part 9 showed an agent choosing, each turn, between answering and calling a tool. This part is about what a tool call is. First your application describes a tool: a name, a plain explanation, and the exact shape of information it needs. When the model decides a tool fits, it does not run it. It outputs a structured request naming the tool and filling in that shape. Your code reads the request, runs the real function (a search, a calculation, sending a message), and sends back the result. The model reads it and carries on.</p>
+          <p>It is like ordering through a waiter never allowed into the kitchen. You say what you want. The waiter writes an order slip in a fixed format and passes it through the window. The kitchen cooks and hands back the plate. The waiter never touches a stove. The slip does the real work.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Invent a slip with three fields: dish, spice level, price limit. Have a friend describe what they want in plain language, fill in the slip, and hand it to a second friend playing the kitchen, who only reads the slip.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="/ai-from-zero/part-9/">&larr; Part 9: What an agent is</a>
+          <a class="button button-dark" href="/ai-from-zero/part-11/">Part 11: Evals &rarr;</a>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 02 / Parts 9 to 13</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 02</span>
+              <span>/ Parts 9 to 13</span>
+            </div>
+            <h3>Building with models</h3>
+            <p>Wire up an agent and tools, test it, and build a small question-answering project.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>09</span><div><a class="lesson-link" href="/ai-from-zero/part-9/"><strong>What do people actually mean when they say an AI agent?</strong></a></div></div>
+              <div class="capability-row"><span>10</span><div><strong>When a chatbot &quot;books a table,&quot; what is actually happening?</strong><p>You are here</p></div></div>
+              <div class="capability-row"><span>11</span><div><a class="lesson-link" href="/ai-from-zero/part-11/"><strong>You built something on top of a model. How do you know it works?</strong></a></div></div>
+              <div class="capability-row"><span>12</span><div><a class="lesson-link" href="/ai-from-zero/part-12/"><strong>Can you actually build something with all this?</strong></a></div></div>
+              <div class="capability-row"><span>13</span><div><a class="lesson-link" href="/ai-from-zero/part-13/"><strong>Once your prompt reaches a model, what else is happening?</strong></a></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>Next up is module 03, answers you can trust.</p>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
