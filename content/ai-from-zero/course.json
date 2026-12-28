@@ -32,10 +32,6 @@
     }
   ],
   "upcoming": {
-    "28": {
-      "title": "Why should every AI app need its own version of the same tool connection?",
-      "topic": "MCP"
-    },
     "29": {
       "title": "Can you build a small agent you'd trust with real work?",
       "topic": "Capstone agent"

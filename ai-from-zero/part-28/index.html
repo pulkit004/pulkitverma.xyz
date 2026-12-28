@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part 28: Why should every AI app need its own version of the same tool connection? - AI from zero</title>
+    <meta name="description" content="With a shared standard, it doesn't. Part 27 was about choosing how to fix wrong answers. This one is about connecting a model to tools and data once, instead of once per app." />
+    <meta name="author" content="Pulkit Verma" />
+    <link rel="canonical" href="https://pulkitverma.xyz/ai-from-zero/part-28/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pulkitverma.xyz/ai-from-zero/part-28/" />
+    <meta property="og:title" content="Part 28: Why should every AI app need its own version of the same tool connection? - AI from zero" />
+    <meta property="og:description" content="With a shared standard, it doesn't. Part 27 was about choosing how to fix wrong answers. This one is about connecting a model to tools and data once, instead of once per app." />
+    <meta property="og:site_name" content="Pulkit Verma" />
+    <meta property="og:image" content="https://pulkitverma.xyz/ai-from-zero/images/part-28.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/ai-from-zero/course.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-shell note-page-shell">
+      <header class="topbar note-topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">PV/26</span>
+          <div>
+            <p class="eyebrow">AI from zero</p>
+            <p class="subtle">Module 05 / part 28</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+        </button>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+          <div class="mobile-menu-panel">
+            <div class="mobile-menu-head">
+              <p class="section-label">Navigate</p>
+              <button class="menu-close" type="button" aria-label="Close navigation menu">
+                Close
+              </button>
+            </div>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="/">Home</a>
+          <a href="/ai-from-zero/">Course</a>
+          <a href="/notes/index.html">Notes</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <article class="hero-card note-article" id="main-content">
+        <p class="section-label">Module 05 / Choosing and building / Part 28 of 30</p>
+        <h1>Why should every AI app need its own version of the same tool connection?</h1>
+        <p class="note-lead">With a shared standard, it doesn't. Part 27 was about choosing how to fix wrong answers. This one is about connecting a model to tools and data once, instead of once per app.</p>
+        <div class="tag-row">
+          <span>MCP</span>
+          <span>Posted Dec 29, 2026</span>
+        </div>
+        <figure class="proof-item lesson-figure">
+          <img src="/ai-from-zero/images/part-28.png" width="1200" height="1200" alt="Hand-drawn sketch titled 'MCP: build the plug once'. A chat app, a code editor and your agent all connect to one calendar MCP server, which offers tools for actions, resources to read and prompt templates. Like one USB-C port instead of a drawer of chargers. What a server returns is still data, not commands." loading="lazy" />
+        </figure>
+        <div class="note-body">
+          <p>The Model Context Protocol, MCP, is an open-source standard for connecting AI applications to outside systems. Its docs list what an app can reach through it: data sources like files and databases, tools like search engines and calculators, and workflows like specialized prompts.</p>
+          <p>It has two sides. An MCP server wraps one system, such as your calendar or a database, and offers three kinds of things: tools the model can call, resources it can read, and prompts that serve as reusable templates. An MCP client, built into an AI app, connects to servers. The docs name Claude, ChatGPT, Visual Studio Code and Cursor among the apps that support it, so one server can work in all of them.</p>
+          <p>Picture the drawer of chargers people kept before phones shared a port. Every new phone meant a new cable. With one shared port, the charger you already own works with the next device. The MCP docs use the same picture: a USB-C port for AI applications.</p>
+          <p>A server also gives a model new reach, so parts 24 and 25 still apply. Treat what a server returns as data, not commands, and connect only the servers a task needs.</p>
+          <p>Build the connection once, and every app that speaks the standard can use it.</p>
+        </div>
+        <div class="proof-item lesson-box">
+          <span class="proof-label">Try this</span>
+          <p>Pick one app you use every day, like a calendar or a notes app. Write down what an AI assistant would need from it, in two lists: things to read, and actions to take. The first list is your resources and the second is your tools: the outline of an MCP server. Then mark which actions should wait for your yes first.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-light" href="/ai-from-zero/part-27/">&larr; Part 27: Prompt, retrieval or fine-tuning</a>
+          <span class="button button-light lesson-soon">Part 29: coming soon</span>
+        </div>
+      </article>
+
+      <section class="notes-section">
+        <div class="section-header">
+          <p class="section-label">In this module</p>
+          <p class="section-meta">Module 05 / Parts 26 to 30</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="card-topline">
+              <span>Module 05</span>
+              <span>/ Parts 26 to 30</span>
+            </div>
+            <h3>Choosing and building</h3>
+            <p>Pick the right setting and approach, connect tools and build the capstone agent.</p>
+            <div class="lesson-list">
+              <div class="capability-row"><span>26</span><div><a class="lesson-link" href="/ai-from-zero/part-26/"><strong>Why does a model sometimes pause before it answers?</strong></a></div></div>
+              <div class="capability-row"><span>27</span><div><a class="lesson-link" href="/ai-from-zero/part-27/"><strong>Wrong answers: rewrite the prompt, add retrieval, or fine-tune?</strong></a></div></div>
+              <div class="capability-row"><span>28</span><div><strong>Why should every AI app need its own version of the same tool connection?</strong><p>You are here</p></div></div>
+              <div class="capability-row"><span>29</span><div><strong>Can you build a small agent you'd trust with real work?</strong><p>Coming soon</p></div></div>
+              <div class="capability-row"><span>30</span><div><strong>Thirty parts in. What do you know now, and what should you learn next?</strong><p>Coming soon</p></div></div>
+            </div>
+          </article>
+          <article class="note-card browse-card">
+            <p class="section-label">Whole course</p>
+            <h3>30 lessons in 5 modules</h3>
+            <p>This is the last module. It ends with a small agent you build yourself.</p>
+            <a class="note-link" href="/ai-from-zero/">See all modules</a>
+          </article>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
