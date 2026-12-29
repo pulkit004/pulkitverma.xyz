@@ -31,10 +31,5 @@
       "outcome": "Pick the right setting and approach, connect tools and build the capstone agent."
     }
   ],
-  "upcoming": {
-    "30": {
-      "title": "Thirty parts in. What do you know now, and what should you learn next?",
-      "topic": "What to learn next"
-    }
-  }
+  "upcoming": {}
 }

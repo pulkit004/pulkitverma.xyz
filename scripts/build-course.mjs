@@ -186,7 +186,7 @@ const homeBody = `
           <div class="proof-strip">
             <div class="proof-item">
               <span class="proof-label">Lessons</span>
-              <strong>${total} parts, ${published.length} out now</strong>
+              <strong>${published.length === total ? `All ${total} parts out` : `${total} parts, ${published.length} out now`}</strong>
             </div>
             <div class="proof-item">
               <span class="proof-label">Path</span>
